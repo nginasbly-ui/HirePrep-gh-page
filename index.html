@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HirePrep - Siap Interview, Siap Sukses.</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            500: '#1d4ed8', // Darker blue accent from screenshot
+                            600: '#1e40af', // Primary button blue
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        slate: {
+                            75: '#f8fafc',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        /* Custom scrollbar style */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- LOGIN & REGISTER PORTAL OVERLAY -->
+    <div id="auth-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-md p-4">
+        <div class="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl space-y-6">
+            <div class="text-center space-y-2">
+                <div class="bg-brand-500 text-white w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg mx-auto">
+                    <i class="fa-solid fa-handshake text-xl"></i>
+                </div>
+                <h2 class="font-black text-2xl text-slate-900 tracking-tight">Selamat Datang di HirePrep</h2>
+                <p class="text-xs text-slate-500">Mulai langkah persiapan interview karir Anda bersama AI</p>
+            </div>
+
+            <!-- Tabs Auth Toggle -->
+            <div class="flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+                <button onclick="switchAuthTab('login')" id="auth-tab-login" class="flex-1 py-2 text-xs font-bold rounded-lg bg-white text-slate-800 shadow-xs transition">
+                    Masuk Akun
+                </button>
+                <button onclick="switchAuthTab('register')" id="auth-tab-register" class="flex-1 py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-900 transition">
+                    Daftar Baru
+                </button>
+            </div>
+
+            <!-- Form Auth Inputs -->
+            <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4 text-left">
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-bold text-slate-700">Alamat Email</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                            <i class="fa-regular fa-envelope text-xs"></i>
+                        </span>
+                        <input id="auth-email" type="email" required placeholder="nama@email.com" class="w-full bg-slate-50 border border-slate-200 pl-10 pr-4 py-3 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-bold text-slate-700">Password</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                            <i class="fa-solid fa-lock text-xs"></i>
+                        </span>
+                        <input id="auth-password" type="password" required placeholder="••••••••" class="w-full bg-slate-50 border border-slate-200 pl-10 pr-4 py-3 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <div id="register-only-fields" class="hidden space-y-4">
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-slate-700">Nama Lengkap</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                <i class="fa-regular fa-user text-xs"></i>
+                            </span>
+                            <input id="auth-name" type="text" placeholder="Nama Anda" class="w-full bg-slate-50 border border-slate-200 pl-10 pr-4 py-3 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none transition-all duration-200">
+                        </div>
+                    </div>
+                </div>
+
+                <button id="auth-submit-btn" type="submit" class="w-full py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs md:text-sm shadow-md shadow-brand-500/15 transition flex items-center justify-center space-x-2">
+                    <span>Masuk Sekarang</span>
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </button>
+            </form>
+
+            <div class="relative flex py-2 items-center">
+                <div class="flex-grow border-t border-slate-200"></div>
+                <span class="flex-shrink mx-4 text-[10px] text-slate-400 font-bold uppercase tracking-wider">Atau</span>
+                <div class="flex-grow border-t border-slate-200"></div>
+            </div>
+
+            <!-- Quick Bypass Anonymous Login -->
+            <button onclick="handleAnonymousSignIn()" class="w-full py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 rounded-xl text-xs font-bold transition flex items-center justify-center space-x-2">
+                <i class="fa-solid fa-bolt text-amber-500"></i>
+                <span>Masuk Cepat (Uji Coba Anonim)</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Top Global Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 h-16 flex items-center px-4 md:px-8 justify-between">
+        <div class="flex items-center space-x-3">
+            <!-- Mobile Menu Toggle -->
+            <button onclick="toggleSidebar()" class="md:hidden text-slate-600 hover:text-slate-900 focus:outline-none">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+            <!-- Brand Logo -->
+            <div class="flex items-center space-x-2.5">
+                <div class="bg-brand-500 text-white w-9 h-9 rounded-xl flex items-center justify-center shadow-sm">
+                    <i class="fa-solid fa-handshake text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-black text-xl text-slate-900 tracking-tight flex items-center">
+                        HirePrep
+                    </h1>
+                    <span class="block text-[9px] font-semibold text-slate-400 -mt-1 tracking-wider uppercase">Siap Interview, Siap Sukses.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Global Middle Tabs for Dual View (Platform vs Strategy) -->
+        <div class="hidden md:flex items-center space-x-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
+            <button onclick="switchViewMode('product')" id="nav-btn-product" class="px-5 py-1.5 rounded-lg text-xs font-bold transition-all duration-300 bg-white text-brand-600 shadow-sm">
+                <i class="fa-solid fa-laptop-code mr-1.5"></i>Demo Platform
+            </button>
+            <button onclick="switchViewMode('strategy')" id="nav-btn-strategy" class="px-5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all duration-300">
+                <i class="fa-solid fa-chart-line mr-1.5"></i>BMC & VPC Group 8
+            </button>
+        </div>
+
+        <!-- Right User Navigation profile -->
+        <div class="flex items-center space-x-4">
+            <!-- Strategic Toggle Shortcut for Mobile -->
+            <button onclick="toggleMobileStrategic()" class="md:hidden px-2.5 py-1.5 rounded-lg bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-bold flex items-center">
+                <i class="fa-solid fa-layer-group mr-1"></i> Canvas
+            </button>
+            
+            <div class="hidden sm:flex items-center space-x-3 pr-2 border-r border-slate-200">
+                <span class="text-xs font-medium text-slate-500">Halo, <strong id="user-display-name" class="text-slate-800 font-bold">Harumi!</strong></span>
+                <span id="premium-badge" class="hidden bg-amber-100 text-amber-800 text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider">Premium <i class="fa-solid fa-crown"></i></span>
+                <img id="user-avatar-img" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=150&auto=format&fit=crop" 
+                     onerror="this.src='https://placehold.co/150x150/1e40af/ffffff?text=User'"
+                     alt="User Profile" class="w-8 h-8 rounded-full border-2 border-slate-200 object-cover">
+            </div>
+            
+            <div class="relative">
+                <button onclick="handleSignOut()" class="p-2 text-slate-400 hover:text-rose-600 rounded-full hover:bg-slate-50 transition" title="Log Out">
+                    <i class="fa-solid fa-arrow-right-from-bracket text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Content Shell -->
+    <div class="flex flex-1 relative">
+        
+        <!-- Sidebar Navigation (Matching exact photo layout & items) -->
+        <aside id="sidebar-panel" class="fixed inset-y-16 left-0 z-40 w-64 bg-white border-r border-slate-200 transform -translate-x-full transition-transform duration-300 md:translate-x-0 md:sticky md:top-16 md:h-[calc(100vh-4rem)] flex flex-col justify-between p-4 shrink-0">
+            <div class="space-y-6">
+                <!-- Navigation Menu Group -->
+                <nav class="space-y-1">
+                    <button onclick="switchTab('dashboard')" id="side-dashboard" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-bold transition-all duration-200 bg-brand-500 text-white shadow-sm">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Dashboard</span>
+                    </button>
+                    
+                    <button onclick="switchTab('simulasi')" id="side-simulasi" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all duration-200">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                        <span>Simulasi Interview</span>
+                    </button>
+                    
+                    <button onclick="switchTab('evaluasi')" id="side-evaluasi" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all duration-200">
+                        <i class="fa-solid fa-chart-simple"></i>
+                        <span>Evaluasi &amp; Feedback</span>
+                    </button>
+                    
+                    <button onclick="switchTab('tips')" id="side-tips" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all duration-200">
+                        <i class="fa-regular fa-lightbulb"></i>
+                        <span>Tips Karir</span>
+                    </button>
+                    
+                    <button onclick="switchTab('komunitas')" id="side-komunitas" class="sidebar-btn w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all duration-200">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-user-group"></i>
+                            <span>Komunitas</span>
+                        </div>
+                        <span id="komunitas-lock-indicator" class="bg-amber-100 text-amber-800 text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider">Premium <i class="fa-solid fa-lock text-[8px]"></i></span>
+                    </button>
+
+                    <button onclick="switchTab('mentor')" id="side-mentor" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all duration-200">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <span>Mentor &amp; Alumni</span>
+                    </button>
+
+                    <button onclick="switchTab('progress')" id="side-progress" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all duration-200">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <span>Progress Saya</span>
+                    </button>
+
+                    <button onclick="switchTab('pengaturan')" id="side-pengaturan" class="sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all duration-200">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span>Pengaturan</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Upgrade to Premium Promo Card (matching image) -->
+            <div id="upgrade-promo-card" class="mt-auto pt-4 border-t border-slate-100">
+                <div class="bg-gradient-to-br from-brand-50 to-blue-100/50 rounded-2xl p-4 border border-brand-100/60 text-left relative overflow-hidden">
+                    <div class="absolute -right-8 -bottom-8 w-20 h-20 bg-brand-500/5 rounded-full pointer-events-none"></div>
+                    <div class="flex items-center space-x-1 mb-1">
+                        <h4 class="font-bold text-xs text-slate-900">Upgrade ke Premium</h4>
+                        <i class="fa-solid fa-crown text-amber-500 text-[10px]"></i>
+                    </div>
+                    <p class="text-[11px] text-slate-500 leading-relaxed mb-3">
+                        Akses penuh Komunitas Interview Circle, mentoring, dan simulasi tak terbatas.
+                    </p>
+                    <button onclick="openPremiumModal()" class="w-full py-2 bg-brand-500 hover:bg-brand-600 text-white rounded-xl text-xs font-bold shadow-md shadow-brand-500/10 transition-all duration-200">
+                        Upgrade Sekarang
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Overlay backdrop for mobile menu navigation -->
+        <div id="sidebar-overlay" onclick="toggleSidebar()" class="hidden fixed inset-0 z-30 bg-slate-900/40 backdrop-blur-xs transition-opacity duration-300"></div>
+
+        <!-- Main Dynamic App Panel -->
+        <main class="flex-grow p-4 md:p-8 overflow-y-auto max-w-7xl mx-auto w-full space-y-8">
+            
+            <!-- ================= PAGE 1: DEMO PLATFORM (PRODUCT LAYOUT) ================= -->
+            <div id="view-product-container" class="space-y-6">
+
+                <!-- Dynamic Inner Tabs Switcher -->
+                <div id="tab-dashboard" class="inner-tab-content space-y-6">
+                    
+                    <!-- Greeting and Streak Row -->
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight flex items-center">
+                                Dashboard, <span id="dashboard-user-name">Harumi</span>! <span class="ml-2 animate-bounce">👋</span>
+                            </h2>
+                            <p class="text-sm md:text-base text-slate-500 mt-0.5 font-medium">Terus tingkatkan persiapanmu dan raih karir impianmu.</p>
+                        </div>
+
+                        <!-- Streak Widget from Image -->
+                        <div class="bg-white border border-slate-200 rounded-2xl p-4 flex items-center justify-between shadow-xs max-w-xs w-full lg:w-auto shrink-0">
+                            <div class="flex items-center space-x-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center text-xl shadow-inner-sm animate-pulse">
+                                    <i class="fa-solid fa-fire-flame-curved"></i>
+                                </div>
+                                <div class="text-left">
+                                    <div class="flex items-center space-x-1.5">
+                                        <span id="streak-counter" class="text-lg font-black text-slate-900">7</span>
+                                        <span class="text-xs font-bold text-orange-600 bg-orange-100/70 px-1.5 py-0.5 rounded-md">Hari Beruntun</span>
+                                    </div>
+                                    <p class="text-[10px] text-slate-400 font-medium">Pertahankan konsistensimu!</p>
+                                </div>
+                            </div>
+                            <button onclick="claimDailyStreak()" class="ml-4 px-3 py-1.5 bg-slate-50 hover:bg-orange-50 text-xs font-bold text-slate-700 hover:text-orange-600 rounded-lg border border-slate-200 hover:border-orange-200 transition-all duration-200">
+                                Absen
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Main Top Row: Progress vs Mulai Simulasi -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        
+                        <!-- Progressmu Card -->
+                        <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm flex flex-col justify-between">
+                            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                                <h3 class="font-extrabold text-slate-900 text-sm uppercase tracking-wider flex items-center space-x-2">
+                                    <i class="fa-solid fa-chart-line text-brand-500"></i>
+                                    <span>Progressmu</span>
+                                </h3>
+                                <button onclick="switchTab('progress')" class="p-1 text-slate-400 hover:text-slate-600 rounded">
+                                    <i class="fa-solid fa-gear"></i>
+                                </button>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 pt-5 items-center">
+                                <!-- Vertical indicator column -->
+                                <div class="md:col-span-3 flex md:flex-col justify-center items-center md:border-r border-slate-100 md:pr-4">
+                                    <div class="h-2 w-32 md:w-2 md:h-28 bg-slate-100 rounded-full relative overflow-hidden flex flex-col justify-end">
+                                        <div class="absolute bottom-0 w-full bg-emerald-500 rounded-full" style="height: 82%"></div>
+                                        <div class="absolute bottom-0 w-full bg-brand-500 rounded-full" style="height: 60%"></div>
+                                    </div>
+                                    <p class="text-[11px] text-slate-400 font-bold mt-2 text-center">Overall Stats</p>
+                                </div>
+
+                                <!-- Progress indicators list -->
+                                <div class="md:col-span-9 space-y-4">
+                                    <!-- Item 1: Kesiapan Mental -->
+                                    <div class="space-y-1">
+                                        <div class="flex items-center justify-between text-xs font-bold">
+                                            <div class="flex items-center space-x-2 text-slate-700">
+                                                <i class="fa-regular fa-face-smile text-emerald-500"></i>
+                                                <span>Kesiapan Mental</span>
+                                            </div>
+                                            <span class="text-slate-900">82%</span>
+                                        </div>
+                                        <div class="w-full bg-slate-100 rounded-full h-2">
+                                            <div class="bg-emerald-500 h-2 rounded-full" style="width: 82%"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Item 2: Kunci Sukses Interview -->
+                                    <div class="space-y-1">
+                                        <div class="flex items-center justify-between text-xs font-bold">
+                                            <div class="flex items-center space-x-2 text-slate-700">
+                                                <i class="fa-solid fa-book-open text-brand-500"></i>
+                                                <span>Kunci Sukses Interview</span>
+                                            </div>
+                                            <span class="text-slate-500">4 Bab Terbuka <span class="text-slate-900 ml-1">(60%)</span></span>
+                                        </div>
+                                        <div class="w-full bg-slate-100 rounded-full h-2">
+                                            <div class="bg-brand-500 h-2 rounded-full" style="width: 60%"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Item 3: Jadwal Latihan -->
+                                    <div class="space-y-1">
+                                        <div class="flex items-center justify-between text-xs font-bold">
+                                            <div class="flex items-center space-x-2 text-slate-700">
+                                                <i class="fa-regular fa-calendar-check text-indigo-500"></i>
+                                                <span>Jadwal Latihan</span>
+                                            </div>
+                                            <span class="text-slate-500">Selasa, 14:00 <span class="text-slate-900 ml-1">(70%)</span></span>
+                                        </div>
+                                        <div class="w-full bg-slate-100 rounded-full h-2">
+                                            <div class="bg-indigo-500 h-2 rounded-full" style="width: 70%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mulai Simulasi Baru Card -->
+                        <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm flex flex-col justify-between">
+                            <div class="pb-3 border-b border-slate-100">
+                                <h3 class="font-extrabold text-slate-900 text-sm uppercase tracking-wider flex items-center space-x-2">
+                                    <i class="fa-solid fa-rocket text-brand-500"></i>
+                                    <span>Mulai Simulasi Baru</span>
+                                </h3>
+                            </div>
+
+                            <div class="space-y-4 pt-4">
+                                <button onclick="startQuickSimulation('tech')" class="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white rounded-xl text-sm font-bold shadow-md shadow-brand-500/10 transition-all duration-200">
+                                    Pilih Skenario &amp; Mulai Latihan
+                                </button>
+
+                                <div class="grid grid-cols-2 gap-3">
+                                    <!-- HRD Interview Option -->
+                                    <div onclick="startQuickSimulation('hr')" class="cursor-pointer border border-slate-200 rounded-2xl p-3 flex items-center space-x-2.5 hover:border-brand-300 hover:bg-brand-50/20 transition-all duration-200">
+                                        <div class="text-2xl text-blue-500">
+                                            <i class="fa-solid fa-users"></i>
+                                        </div>
+                                        <div class="text-left">
+                                            <h4 class="text-xs font-extrabold text-slate-900">Interview HRD</h4>
+                                            <p class="text-[10px] text-slate-400">Umum &amp; Freshgrad</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Technical Option -->
+                                    <div onclick="startQuickSimulation('tech')" class="cursor-pointer border border-slate-200 rounded-2xl p-3 flex items-center space-x-2.5 hover:border-brand-300 hover:bg-brand-50/20 transition-all duration-200">
+                                        <div class="text-2xl text-slate-700">
+                                            <i class="fa-solid fa-laptop-code"></i>
+                                        </div>
+                                        <div class="text-left">
+                                            <h4 class="text-xs font-extrabold text-slate-900">Technical Interview</h4>
+                                            <p class="text-[10px] text-slate-400">e.g., Software Dev</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Panel Interview Option -->
+                                    <div onclick="startQuickSimulation('pman')" class="cursor-pointer border border-slate-200 rounded-2xl p-3 flex items-center space-x-2.5 hover:border-brand-300 hover:bg-brand-50/20 transition-all duration-200">
+                                        <div class="text-2xl text-amber-500">
+                                            <i class="fa-solid fa-chalkboard-user"></i>
+                                        </div>
+                                        <div class="text-left">
+                                            <h4 class="text-xs font-extrabold text-slate-900">Panel Interview</h4>
+                                            <p class="text-[10px] text-slate-400">Multi-Interviewer</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Mock Psychologist Premium -->
+                                    <div onclick="openPremiumModal()" class="cursor-pointer border border-slate-200 rounded-2xl p-3 flex items-center space-x-2.5 hover:border-indigo-300 hover:bg-indigo-50/30 transition-all duration-200 relative overflow-hidden bg-indigo-50/10">
+                                        <div class="absolute right-1 top-1 text-[8px] bg-brand-500 text-white font-black px-1 rounded uppercase tracking-widest scale-75">Premium</div>
+                                        <div class="text-2xl text-indigo-500">
+                                            <i class="fa-solid fa-user-doctor"></i>
+                                        </div>
+                                        <div class="text-left">
+                                            <h4 class="text-xs font-extrabold text-slate-900">Mock Psikolog</h4>
+                                            <p class="text-[10px] text-indigo-600 font-medium">Feedback Ahli</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Bottom Row: 3 Columns Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                        <!-- Column 1: Sesi Terakhir (Tonton Ulang) -->
+                        <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm flex flex-col justify-between">
+                            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                                <h3 class="font-extrabold text-slate-900 text-xs uppercase tracking-wider flex items-center space-x-2">
+                                    <i class="fa-solid fa-circle-play text-red-500"></i>
+                                    <span>Sesi Terakhir</span>
+                                </h3>
+                                <button onclick="switchTab('evaluasi')" class="text-xs font-semibold text-brand-500 hover:text-brand-600 transition">Lihat Semua</button>
+                            </div>
+
+                            <div class="space-y-4 pt-4">
+                                <!-- Video Replay Card Container -->
+                                <div class="relative rounded-2xl overflow-hidden group shadow-sm bg-slate-900 aspect-video flex items-center justify-center">
+                                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=350&auto=format&fit=crop" 
+                                         onerror="this.src='https://placehold.co/350x200/1e293b/ffffff?text=Video+Recording'"
+                                         alt="Video Mock Interview" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition duration-300">
+                                    
+                                    <!-- Play Button overlay -->
+                                    <button onclick="playLastRecording()" class="z-10 w-12 h-12 rounded-full bg-white text-slate-900 flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-transform duration-200">
+                                        <i class="fa-solid fa-play text-lg ml-1 text-brand-500"></i>
+                                    </button>
+
+                                    <!-- Bottom meta tags overlay -->
+                                    <div class="absolute bottom-2 left-2 right-2 flex justify-between items-center bg-slate-900/80 backdrop-blur-xs px-2.5 py-1.5 rounded-lg text-[10px] text-white">
+                                        <span>Mock Interview</span>
+                                        <span class="font-bold">28 Mei 2025 · 10:30</span>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-2 text-xs pt-1">
+                                    <div class="bg-slate-50 p-2 rounded-xl border border-slate-100">
+                                        <span class="text-[9px] text-slate-400 font-bold uppercase block">Kepercayaan Diri</span>
+                                        <span class="font-extrabold text-emerald-600">Tinggi</span>
+                                    </div>
+                                    <div class="bg-slate-50 p-2 rounded-xl border border-slate-100">
+                                        <span class="text-[9px] text-slate-400 font-bold uppercase block">Pengelolaan Emosi</span>
+                                        <span class="font-extrabold text-amber-500">Sedang</span>
+                                    </div>
+                                </div>
+
+                                <!-- Rating Stars -->
+                                <div class="flex items-center justify-between text-xs font-semibold text-slate-600 bg-slate-50/50 p-2.5 rounded-xl border border-slate-100">
+                                    <span>Rating Skor</span>
+                                    <div class="flex items-center space-x-1">
+                                        <div class="flex text-amber-400 text-[10px]">
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-solid fa-star"></i>
+                                            <i class="fa-regular fa-star"></i>
+                                        </div>
+                                        <span class="text-slate-800 text-[11px] font-bold">(4.2)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Column 2: Statistik Saya -->
+                        <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm flex flex-col justify-between">
+                            <div class="pb-3 border-b border-slate-100">
+                                <h3 class="font-extrabold text-slate-900 text-xs uppercase tracking-wider flex items-center space-x-2">
+                                    <i class="fa-solid fa-chart-simple text-blue-500"></i>
+                                    <span>Statistik Saya</span>
+                                </h3>
+                            </div>
+
+                            <div class="space-y-4 pt-4 flex-1 flex flex-col justify-between">
+                                <!-- Stat item 1: Rata-rata Skor Percaya Diri -->
+                                <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Rata-rata Skor Percaya Diri</span>
+                                            <span class="text-2xl font-black text-slate-900" id="avg-confidence-display">78%</span>
+                                        </div>
+                                        <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md flex items-center">
+                                            <i class="fa-solid fa-arrow-up mr-1"></i>12% vs mgu lalu
+                                        </span>
+                                    </div>
+                                    <!-- Embedded Sparkline Graphic mockup -->
+                                    <div class="h-10 mt-2 w-full flex items-end">
+                                        <svg class="w-full h-full text-brand-500" viewBox="0 0 100 30" preserveAspectRatio="none">
+                                            <path id="sparkline-path" d="M0,25 Q15,10 30,18 T60,8 T90,3 T100,5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                                            <path id="sparkline-fill" d="M0,25 Q15,10 30,18 T60,8 T90,3 T100,5 L100,30 L0,30 Z" fill="url(#blue-gradient)" opacity="0.1" />
+                                            <defs>
+                                                <linearGradient id="blue-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                    <stop offset="0%" stop-color="currentColor" />
+                                                    <stop offset="100%" stop-color="transparent" />
+                                                </linearGradient>
+                                            </defs>
+                                        </svg>
+                                    </div>
+                                </div>
+
+                                <!-- Stat item 2: Waktu Respon -->
+                                <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <span class="text-[10px] text-slate-400 font-bold uppercase block">Waktu Respon</span>
+                                            <span class="text-2xl font-black text-slate-900">2.8 <span class="text-xs font-semibold text-slate-500">dtk</span></span>
+                                        </div>
+                                        <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md flex items-center">
+                                            <i class="fa-solid fa-arrow-down mr-1"></i>0.6 dtk vs mgu lalu
+                                        </span>
+                                    </div>
+                                    <!-- Response graph line mockup (declining is good!) -->
+                                    <div class="h-10 mt-2 w-full flex items-end">
+                                        <svg class="w-full h-full text-emerald-500" viewBox="0 0 100 30" preserveAspectRatio="none">
+                                            <path d="M0,5 Q15,10 30,15 T60,20 T90,25 T100,28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                                            <path d="M0,5 Q15,10 30,15 T60,20 T90,25 T100,28 L100,30 L0,30 Z" fill="url(#green-gradient)" opacity="0.1" />
+                                            <defs>
+                                                <linearGradient id="green-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                                    <stop offset="0%" stop-color="currentColor" />
+                                                    <stop offset="100%" stop-color="transparent" />
+                                                </linearGradient>
+                                            </defs>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Column 3: Aktivitas Mendatang -->
+                        <div class="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm flex flex-col justify-between">
+                            <div class="pb-3 border-b border-slate-100">
+                                <h3 class="font-extrabold text-slate-900 text-xs uppercase tracking-wider flex items-center space-x-2">
+                                    <i class="fa-regular fa-calendar-days text-indigo-500"></i>
+                                    <span>Aktivitas Mendatang</span>
+                                </h3>
+                            </div>
+
+                            <div class="space-y-3 pt-4">
+                                <!-- Activity 1 -->
+                                <div class="p-2.5 rounded-xl border border-slate-150 hover:bg-slate-50 transition cursor-pointer flex justify-between items-center">
+                                    <div class="flex items-center space-x-2.5">
+                                        <div class="w-8 h-8 rounded-lg bg-blue-50 text-brand-500 flex items-center justify-center text-xs font-bold shrink-0">
+                                            <i class="fa-regular fa-calendar"></i>
+                                        </div>
+                                        <div class="text-left text-xs">
+                                            <h4 class="font-bold text-slate-800">Sesi Latihan Terjadwal</h4>
+                                            <p class="text-[10px] text-slate-400">Selasa, 3 Juni 2025 · 14:00</p>
+                                        </div>
+                                    </div>
+                                    <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
+                                </div>
+
+                                <!-- Activity 2 -->
+                                <div class="p-2.5 rounded-xl border border-slate-150 hover:bg-slate-50 transition cursor-pointer flex justify-between items-center">
+                                    <div class="flex items-center space-x-2.5">
+                                        <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-xs font-bold shrink-0">
+                                            <i class="fa-solid fa-people-arrows"></i>
+                                        </div>
+                                        <div class="text-left text-xs">
+                                            <h4 class="font-bold text-slate-800">Mock Interview (Peer)</h4>
+                                            <p class="text-[10px] text-slate-400">Rabu, 4 Juni 2025 · 16:00</p>
+                                        </div>
+                                    </div>
+                                    <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
+                                </div>
+
+                                <!-- Activity 3 -->
+                                <div class="p-2.5 rounded-xl border border-slate-150 hover:bg-slate-50 transition cursor-pointer flex justify-between items-center">
+                                    <div class="flex items-center space-x-2.5">
+                                        <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs font-bold shrink-0">
+                                            <i class="fa-solid fa-headset"></i>
+                                        </div>
+                                        <div class="text-left text-xs">
+                                            <h4 class="font-bold text-slate-800">Webinar: Tips Interview</h4>
+                                            <p class="text-[10px] text-slate-400">Sabtu, 7 Juni 2025 · 19:00</p>
+                                        </div>
+                                    </div>
+                                    <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
+                                </div>
+
+                                <button onclick="switchTab('progress')" class="w-full py-2.5 text-xs text-brand-600 hover:text-brand-700 font-extrabold text-center block bg-slate-50 hover:bg-slate-100 rounded-xl transition">
+                                    Lihat Semua Jadwal
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Bottom CTA Banner matching screenshot exactly -->
+                    <div class="bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-white border border-emerald-100 rounded-3xl p-5 flex flex-col md:flex-row justify-between items-center gap-4 shadow-xs">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl shrink-0">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <div class="text-left">
+                                <h3 class="font-bold text-sm md:text-base text-slate-900">Bergabung dengan Komunitas Interview Circle!</h3>
+                                <p class="text-xs text-slate-500">Latihan bersama teman, dapatkan feedback, dan bangun koneksi.</p>
+                            </div>
+                        </div>
+                        <button onclick="switchTab('komunitas')" class="px-6 py-3 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-2xl text-xs flex items-center space-x-2 transition duration-200 shrink-0">
+                            <span>Gabung Sekarang</span>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- Simulasi Tab Section (WITH REAL CHAT & REAL INTERVIEW ANSWERS) -->
+                <div id="tab-simulasi" class="inner-tab-content hidden space-y-6">
+                    <div class="bg-gradient-to-r from-brand-600 to-indigo-700 rounded-3xl p-6 md:p-8 text-white relative overflow-hidden shadow-md">
+                        <div class="absolute -right-16 -top-16 w-48 h-48 bg-white/10 rounded-full blur-2xl"></div>
+                        <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight">AI Simulated Mock Room</h2>
+                        <p class="text-sm text-slate-200 mt-1 max-w-xl">Latih jawaban wawancara Anda secara langsung, rekam performa Anda, dan peroleh ulasan instan dari asisten kecerdasan buatan HirePrep.</p>
+                        
+                        <div class="mt-6 flex flex-wrap gap-3">
+                            <div>
+                                <label class="block text-[10px] uppercase font-bold text-slate-300 mb-1 tracking-wider">Bidang Keahlian</label>
+                                <select id="sim-track" onchange="loadSimulationQuestion()" class="bg-white/15 border border-white/20 text-white rounded-xl px-4 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-brand-200 text-slate-800">
+                                    <option class="text-slate-900" value="tech">Software Engineer / IT Starter</option>
+                                    <option class="text-slate-900" value="marketing">Marketing Specialist</option>
+                                    <option class="text-slate-900" value="hr">General HR / Fresh Graduate Generalist</option>
+                                    <option class="text-slate-900" value="pman">Product & Project Manager</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simulator Interface Grid -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        
+                        <!-- Left: Live Avatar Room -->
+                        <div class="lg:col-span-5 bg-slate-900 rounded-3xl p-6 min-h-[360px] flex flex-col justify-between text-white relative overflow-hidden shadow-lg border border-slate-800">
+                            <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                            
+                            <!-- Top Status Indicator bar -->
+                            <div class="flex justify-between items-center z-10">
+                                <span class="bg-rose-500/25 border border-rose-500/40 text-rose-400 text-[10px] font-extrabold px-3 py-1 rounded-full flex items-center space-x-1.5">
+                                    <span class="w-1.5 h-1.5 bg-rose-500 rounded-full animate-pulse"></span>
+                                    <span>SIMULASI AKTIF</span>
+                                </span>
+                                <span class="bg-slate-800 text-slate-300 text-[10px] font-bold px-3 py-1 rounded-full flex items-center space-x-1">
+                                    <i class="fa-solid fa-microchip text-emerald-400"></i>
+                                    <span>AI Coach Sarah</span>
+                                </span>
+                            </div>
+
+                            <!-- Avatar Container Mockup -->
+                            <div class="text-center space-y-4 my-auto py-8 z-10">
+                                <div class="relative inline-block">
+                                    <div id="coach-avatar" class="w-24 h-24 rounded-full bg-gradient-to-tr from-brand-400 to-indigo-500 flex items-center justify-center text-white text-3xl font-bold shadow-xl border-4 border-slate-800 mx-auto">
+                                        <i class="fa-solid fa-robot animate-bounce"></i>
+                                    </div>
+                                    <span class="absolute bottom-1 right-1 w-4 h-4 bg-emerald-500 border-2 border-slate-900 rounded-full"></span>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-base">Sarah</h4>
+                                    <p class="text-[11px] text-slate-400">AI Mentor Specialist</p>
+                                </div>
+
+                                <!-- Speech dialogue bubble -->
+                                <div class="bg-slate-800/95 border border-slate-700/50 rounded-2xl p-4 max-w-sm mx-auto shadow-xl">
+                                    <p id="sim-dialogue" class="text-xs text-slate-100 italic leading-relaxed">
+                                        "Selamat datang di HirePrep! Lakukan persiapan terbaik Anda hari ini. Silakan baca pertanyaan di samping kanan, lalu susun draf jawaban terstruktur Anda."
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Interactive Audio Viz Wavebar -->
+                            <div class="flex justify-center items-center space-x-1 h-6">
+                                <span class="w-1 h-3 bg-brand-400 rounded-full animate-pulse"></span>
+                                <span class="w-1 h-5 bg-brand-400 rounded-full animate-pulse" style="animation-delay: 0.1s"></span>
+                                <span class="w-1 h-6 bg-brand-400 rounded-full animate-pulse" style="animation-delay: 0.2s"></span>
+                                <span class="w-1 h-4 bg-brand-400 rounded-full animate-pulse" style="animation-delay: 0.3s"></span>
+                                <span class="w-1 h-2 bg-brand-400 rounded-full animate-pulse" style="animation-delay: 0.4s"></span>
+                            </div>
+                        </div>
+
+                        <!-- Right: Question and Answer Space -->
+                        <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between space-y-6">
+                            <div class="space-y-4">
+                                <div class="bg-brand-50/50 border border-brand-100 p-4 rounded-2xl">
+                                    <span class="text-[10px] text-brand-600 font-extrabold uppercase tracking-widest block mb-1">Pertanyaan Simulasi</span>
+                                    <p id="sim-question-text" class="text-slate-900 font-extrabold text-base md:text-lg leading-relaxed">
+                                        "Ceritakan tentang diri Anda dan mengapa Anda adalah kandidat paling pas untuk role ini?"
+                                    </p>
+                                </div>
+
+                                <div class="flex items-center space-x-2 text-xs text-slate-500">
+                                    <i class="fa-regular fa-lightbulb text-amber-500"></i>
+                                    <span id="sim-tip-text">Tips: Bagikan pencapaian nyata yang paling relevan dengan kualifikasi pekerjaan.</span>
+                                </div>
+
+                                <!-- Text response block -->
+                                <div class="space-y-2">
+                                    <div class="flex justify-between items-center">
+                                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Ketik Draf Jawaban Anda:</label>
+                                        <button onclick="insertSimulatedDraft()" class="text-xs text-brand-500 hover:text-brand-600 font-extrabold flex items-center space-x-1">
+                                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                            <span>Pakai Draf Contoh</span>
+                                        </button>
+                                    </div>
+                                    <textarea id="sim-answer" rows="5" class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs md:text-sm text-slate-800 focus:bg-white focus:ring-2 focus:ring-brand-500 focus:outline-none transition-all duration-200" placeholder="Ketik jawaban latihan Anda di sini untuk diulas AI secara komprehensif..."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <button id="btn-submit-simulation" onclick="runAiAnalysis()" class="flex-grow py-3.5 bg-brand-500 hover:bg-brand-600 text-white rounded-xl font-bold text-xs md:text-sm shadow-md shadow-brand-500/10 transition flex items-center justify-center space-x-2">
+                                    <i class="fa-solid fa-chart-pie"></i>
+                                    <span>Analisis Jawaban &amp; Simpan</span>
+                                </button>
+                                <button onclick="resetSimulation()" class="px-5 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl font-bold text-xs md:text-sm transition">
+                                    Reset
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- AI Evaluation Feedback Panel -->
+                    <div id="analysis-feedback-panel" class="hidden bg-white border border-slate-200 rounded-3xl p-6 md:p-8 space-y-6 shadow-md">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-150 pb-4 gap-4">
+                            <div class="flex items-center space-x-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-square-poll-vertical"></i>
+                                </div>
+                                <div class="text-left">
+                                    <h3 class="font-extrabold text-slate-900 text-lg">AI Coaching Report</h3>
+                                    <p class="text-xs text-slate-500">Evaluasi instan kesiapan dan rasa percaya diri jawaban Anda.</p>
+                                </div>
+                            </div>
+                            <!-- Dynamic Scores -->
+                            <div class="flex space-x-4">
+                                <div class="bg-slate-50 border border-slate-200 px-4 py-2 rounded-xl text-center min-w-[100px]">
+                                    <span class="text-[9px] text-slate-400 font-bold block uppercase tracking-wider">Kepercayaan Diri</span>
+                                    <span id="ai-confidence" class="text-lg font-black text-emerald-600">88%</span>
+                                </div>
+                                <div class="bg-slate-50 border border-slate-200 px-4 py-2 rounded-xl text-center min-w-[100px]">
+                                    <span class="text-[9px] text-slate-400 font-bold block uppercase tracking-wider">Komunikasi</span>
+                                    <span id="ai-communication" class="text-lg font-black text-brand-500">82%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Feedback details columns -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-emerald-50/50 border border-emerald-100 p-5 rounded-2xl space-y-3">
+                                <h4 class="font-bold text-emerald-900 text-xs uppercase tracking-wider flex items-center space-x-1.5">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    <span>Kelebihan Jawaban Anda</span>
+                                </h4>
+                                <ul id="feedback-positives-list" class="text-xs text-slate-700 space-y-2 list-disc pl-4 leading-relaxed font-medium">
+                                    <!-- Dynamic elements -->
+                                </ul>
+                            </div>
+
+                            <div class="bg-indigo-50/50 border border-indigo-100 p-5 rounded-2xl space-y-3">
+                                <h4 class="font-bold text-indigo-900 text-xs uppercase tracking-wider flex items-center space-x-1.5">
+                                    <i class="fa-solid fa-circle-exclamation text-indigo-500"></i>
+                                    <span>Saran Perbaikan Detail</span>
+                                </h4>
+                                <ul id="feedback-negatives-list" class="text-xs text-slate-700 space-y-2 list-disc pl-4 leading-relaxed font-medium">
+                                    <!-- Dynamic elements -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- STAR Method suggested response -->
+                        <div class="bg-slate-50/50 border border-slate-150 p-5 rounded-2xl space-y-3">
+                            <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wider flex items-center space-x-2">
+                                <i class="fa-solid fa-sparkles text-amber-500"></i>
+                                <span>Rekomendasi Struktur Jawaban (Metode STAR)</span>
+                            </h4>
+                            <div id="feedback-star" class="text-xs text-slate-600 bg-white p-4 rounded-xl border border-slate-100 leading-relaxed font-medium">
+                                <!-- Dynamic elements -->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Evaluasi & Feedback Tab -->
+                <div id="tab-evaluasi" class="inner-tab-content hidden space-y-6">
+                    <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
+                        <div class="flex items-center space-x-4 mb-6">
+                            <div class="w-12 h-12 bg-blue-50 text-brand-500 rounded-xl flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-list-check"></i>
+                            </div>
+                            <div class="text-left">
+                                <h3 class="font-extrabold text-slate-900 text-xl">Ulasan &amp; Evaluasi Lengkap</h3>
+                                <p class="text-slate-500 text-xs">Histori pengerjaan latihan interview Anda yang tersimpan secara real-time.</p>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="border-b border-slate-100 text-slate-400 uppercase font-black tracking-wider text-[10px]">
+                                        <th class="py-3 px-4">Tanggal / Waktu</th>
+                                        <th class="py-3 px-4">Skenario / Role</th>
+                                        <th class="py-3 px-4">Skor Overall</th>
+                                        <th class="py-3 px-4">Confidence</th>
+                                        <th class="py-3 px-4">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="evaluasi-table-body" class="divide-y divide-slate-100 font-medium">
+                                    <tr>
+                                        <td colspan="5" class="py-8 text-center text-slate-400">Belum ada riwayat simulasi yang terekam.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Komunitas Tab (WITH LIVE MESSAGE BOARD & PREMIUM UNLOCK) -->
+                <div id="tab-komunitas" class="inner-tab-content hidden space-y-6">
+                    <!-- Locked Screen View if not Premium -->
+                    <div id="komunitas-locked-view" class="bg-white border border-slate-200 rounded-3xl p-8 text-center space-y-4 shadow-sm max-w-xl mx-auto">
+                        <div class="w-16 h-16 bg-amber-50 text-amber-500 rounded-full flex items-center justify-center text-3xl mx-auto">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <h3 class="font-extrabold text-slate-900 text-xl">HirePrep Interview Circle 🌐</h3>
+                        <p class="text-slate-500 text-xs md:text-sm leading-relaxed">
+                            Akses Komunitas ini hanya terbuka untuk anggota **Premium**. Bergabunglah bersama fresh graduates lainnya untuk belajar metode STAR, bertukar draf jawaban, hingga mock interview berpasangan.
+                        </p>
+                        <button onclick="openPremiumModal()" class="px-6 py-2.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-xs font-bold transition flex items-center space-x-2 mx-auto">
+                            <i class="fa-solid fa-crown"></i>
+                            <span>Buka Akses Premium Sekarang</span>
+                        </button>
+                    </div>
+
+                    <!-- Unlocked View -->
+                    <div id="komunitas-unlocked-view" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Left Side: Post a new message -->
+                        <div class="lg:col-span-4 bg-white border border-slate-200 rounded-3xl p-5 shadow-sm space-y-4 h-fit">
+                            <h3 class="font-extrabold text-slate-900 text-sm">Bagikan Draf Jawaban Baru</h3>
+                            <p class="text-xs text-slate-500">Minta ulasan draf STAR Anda kepada sesama pencari kerja.</p>
+                            
+                            <div class="space-y-3">
+                                <textarea id="komunitas-new-post" rows="4" class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-3 text-xs text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 transition" placeholder="Tulis pesan atau draf latihan interview Anda di sini..."></blockquote class="w-full"></textarea>
+                                <button onclick="submitCommunityPost()" class="w-full py-2.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs transition flex items-center justify-center space-x-1.5">
+                                    <i class="fa-regular fa-paper-plane"></i>
+                                    <span>Kirim Postingan</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right Side: Live Feed -->
+                        <div class="lg:col-span-8 bg-white border border-slate-200 rounded-3xl p-5 shadow-sm space-y-4">
+                            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                                <h3 class="font-extrabold text-slate-900 text-sm">Diskusi Interview Circle (Real-time)</h3>
+                                <span class="bg-emerald-100 text-emerald-800 text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider">Online</span>
+                            </div>
+
+                            <div id="komunitas-posts-feed" class="space-y-4 max-h-[500px] overflow-y-auto pr-2">
+                                <p class="text-xs text-slate-400 text-center py-8">Memuat obrolan komunitas...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tips Karir Tab -->
+                <div id="tab-tips" class="inner-tab-content hidden space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 shadow-xs">
+                            <span class="bg-indigo-50 text-indigo-700 text-[10px] font-bold px-2 py-1 rounded-md uppercase">Mental</span>
+                            <h4 class="font-bold text-slate-900 text-sm">Cara Mengatasi Rasa Blank Saat Menjawab Pertanyaan</h4>
+                            <p class="text-xs text-slate-500">Tarik nafas 3 detik, pakai teknik 'jeda tenang', dan letakkan poin draf utama di pikiran Anda.</p>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 shadow-xs">
+                            <span class="bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-1 rounded-md uppercase">Komunikasi</span>
+                            <h4 class="font-bold text-slate-900 text-sm">Menghilangkan Filler Words (Um, Uh, Ah)</h4>
+                            <p class="text-xs text-slate-500">Gunakan jeda bernapas sebagai penukar suara filler. Ini membuat Anda terkesan jauh lebih matang.</p>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 shadow-xs">
+                            <span class="bg-blue-50 text-brand-600 text-[10px] font-bold px-2 py-1 rounded-md uppercase">STAR Method</span>
+                            <h4 class="font-bold text-slate-900 text-sm">Struktur Jawaban STAR Super Efektif</h4>
+                            <p class="text-xs text-slate-500">Kupas tuntas Situation, Task, Action, dan Result untuk memikat perekrut lewat struktur yang logis.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mentor & Alumni Tab -->
+                <div id="tab-mentor" class="inner-tab-content hidden space-y-6">
+                    <div class="text-center max-w-md mx-auto space-y-2">
+                        <h3 class="font-extrabold text-slate-900 text-lg">Hubungkan Dengan Mentor &amp; Alumni</h3>
+                        <p class="text-slate-500 text-xs">Konsultasikan draf interview Anda langsung dengan HRD profesional.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-4 flex items-center space-x-3 shadow-xs">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop" class="w-12 h-12 rounded-full object-cover shrink-0" alt="Mentor">
+                            <div class="text-left text-xs">
+                                <h4 class="font-extrabold text-slate-900">Riani Kartika</h4>
+                                <p class="text-slate-400 text-[10px]">Sr. Recruiter di GoTo Group</p>
+                                <span onclick="triggerNotification('Sesi mentoring berhasil dipesan! Cek email Anda.')" class="text-brand-500 font-bold hover:underline cursor-pointer block mt-1">Book Sesi Mentoring</span>
+                            </div>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-2xl p-4 flex items-center space-x-3 shadow-xs">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop" class="w-12 h-12 rounded-full object-cover shrink-0" alt="Mentor">
+                            <div class="text-left text-xs">
+                                <h4 class="font-extrabold text-slate-900">Dimas Aditya</h4>
+                                <p class="text-slate-400 text-[10px]">HR Partner di Shopee</p>
+                                <span onclick="triggerNotification('Sesi mentoring berhasil dipesan! Cek email Anda.')" class="text-brand-500 font-bold hover:underline cursor-pointer block mt-1">Book Sesi Mentoring</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Saya Tab -->
+                <div id="tab-progress" class="inner-tab-content hidden space-y-6">
+                    <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
+                        <h3 class="font-extrabold text-slate-900 text-base">Progress Latihan Berkelanjutan</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between text-xs text-slate-500 font-bold mb-1">
+                                    <span>Total Menit Latihan Terbuka</span>
+                                    <span>120 Menit</span>
+                                </div>
+                                <div class="w-full bg-slate-100 h-2 rounded-full">
+                                    <div class="bg-brand-500 h-2 rounded-full" style="width: 75%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pengaturan Akun Tab -->
+                <div id="tab-pengaturan" class="inner-tab-content hidden space-y-6">
+                    <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm max-w-md mx-auto space-y-4">
+                        <h3 class="font-extrabold text-slate-900 text-base">Pengaturan Akun</h3>
+                        <div class="space-y-2 text-xs text-left">
+                            <label class="block font-bold text-slate-600">Nama Lengkap</label>
+                            <input id="settings-name-input" type="text" class="w-full bg-slate-50 border border-slate-200 p-2.5 rounded-xl focus:outline-none" value="Harumi">
+                        </div>
+                        <button onclick="updateAccountSettings()" class="w-full py-2 bg-brand-500 text-white rounded-xl text-xs font-bold transition">Simpan Perubahan</button>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- ================= PAGE 2: STRATEGIC CANVAS EXPLORER (VPC & BMC) ================= -->
+            <div id="view-strategy-container" class="hidden space-y-10">
+                
+                <!-- Section Header -->
+                <div class="text-center max-w-2xl mx-auto space-y-3">
+                    <span class="px-3 py-1 bg-brand-50 text-brand-600 text-[10px] font-black rounded-full uppercase tracking-wider border border-brand-100">STRATEGIC ARCHITECTURE</span>
+                    <h2 class="text-2xl md:text-4xl font-extrabold text-slate-900 tracking-tight leading-none">Strategic Framework Explorer</h2>
+                    <p class="text-xs md:text-sm text-slate-500 leading-relaxed font-medium">
+                        Visualisasi interaktif dari **Value Proposition Canvas (VPC)** dan **Business Model Canvas (BMC)** Group 8, yang diselaraskan secara presisi mengikuti dokumen lembar revisi terbaru (`WhatsApp Image 2026-06-30 at 5.26.55 PM.jpeg`, `BMC_GROUP 8_INAS_HAFSAH_HARUMI.jpg`, dan `poster Value proposition canvas simple white.jpg`).
+                    </p>
+                </div>
+
+                <!-- 1. VALUE PROPOSITION CANVAS -->
+                <div class="space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-200 pb-3 gap-2">
+                        <div class="flex items-center space-x-2.5">
+                            <div class="w-7 h-7 bg-emerald-500 text-white rounded-lg flex items-center justify-center font-bold text-xs shadow-sm">1</div>
+                            <h3 class="text-lg md:text-xl font-extrabold text-slate-900">Value Proposition Canvas (VPC)</h3>
+                        </div>
+                        <span class="text-[10px] text-slate-400 italic font-semibold">(Ref: poster Value proposition canvas simple white.jpg &amp; WhatsApp Image 2026-06-30 at 5.26.55 PM.jpeg)</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Left Pane: Product Square -->
+                        <div class="bg-white border-2 border-emerald-500/20 rounded-3xl p-6 shadow-xs space-y-5 relative">
+                            <div class="absolute right-4 top-4 text-emerald-500/10 text-5xl font-black select-none pointer-events-none">
+                                <i class="fa-solid fa-cube"></i>
+                            </div>
+                            <div class="flex items-center space-x-2 text-emerald-800 font-extrabold text-sm uppercase tracking-wider">
+                                <i class="fa-solid fa-layer-group text-emerald-500"></i>
+                                <span>The Product / Services</span>
+                            </div>
+
+                            <div class="space-y-3 text-xs">
+                                <!-- Features -->
+                                <div class="bg-emerald-50/40 p-3.5 rounded-xl border border-emerald-100/50 space-y-2">
+                                    <h4 class="font-extrabold text-emerald-900 text-[11px] uppercase tracking-wider flex items-center space-x-1.5">
+                                        <i class="fa-solid fa-sliders text-emerald-600"></i>
+                                        <span>Features (Fitur Utama)</span>
+                                    </h4>
+                                    <ul class="space-y-1.5 list-disc pl-4 text-slate-600 font-medium">
+                                        <li>Simulasi interview kerja berbasis AI (Latih mandiri terarah)</li>
+                                        <li>Daftar pertanyaan interview terpercaya (HR &amp; Spesifik bidang keahlian)</li>
+                                        <li>Feedback otomatis (Umpan balik instan performa/kelancaran)</li>
+                                        <li>Anxiety &amp; confidence training (Latihan bernapas &amp; mental positif)</li>
+                                        <li>Tips dan strategi taktis menjawab pertanyaan interview (STAR Method)</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Benefits -->
+                                <div class="bg-emerald-50/40 p-3.5 rounded-xl border border-emerald-100/50 space-y-2">
+                                    <h4 class="font-extrabold text-emerald-900 text-[11px] uppercase tracking-wider flex items-center space-x-1.5">
+                                        <i class="fa-solid fa-check-double text-emerald-600"></i>
+                                        <span>Benefits (Value Gain)</span>
+                                    </h4>
+                                    <p class="text-[9px] text-amber-600 font-bold italic mb-1">Update: Menggunakan pendekatan nilai (value-oriented) menggantikan "AI gives feedback"</p>
+                                    <ul class="space-y-1.5 list-disc pl-4 text-slate-600 font-medium">
+                                        <li>Memberikan arah latihan yang terstruktur dan bermakna</li>
+                                        <li>Meningkatkan rasa percaya diri secara bertahap (step-by-step)</li>
+                                        <li>User menjadi jauh lebih siap menghadapi interview kerja sebenarnya</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Experience -->
+                                <div class="bg-emerald-50/40 p-3.5 rounded-xl border border-emerald-100/50 space-y-2">
+                                    <h4 class="font-extrabold text-emerald-900 text-[11px] uppercase tracking-wider flex items-center space-x-1.5">
+                                        <i class="fa-regular fa-face-smile text-emerald-600"></i>
+                                        <span>User Experience (Pengalaman)</span>
+                                    </h4>
+                                    <ul class="space-y-1.5 list-disc pl-4 text-slate-600 font-medium">
+                                        <li>User merasa "punya pengalaman" nyata sebelum menghadapi interview asli</li>
+                                        <li>User merasa berkembang dan kepercayaan dirinya meningkat secara terukur</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Pane: Customer Circle -->
+                        <div class="bg-white border-2 border-indigo-500/20 rounded-3xl p-6 shadow-xs space-y-5 relative">
+                            <div class="absolute right-4 top-4 text-indigo-500/10 text-5xl font-black select-none pointer-events-none">
+                                <i class="fa-solid fa-circle-user"></i>
+                            </div>
+                            <div class="flex items-center space-x-2 text-indigo-800 font-extrabold text-sm uppercase tracking-wider">
+                                <i class="fa-solid fa-user text-indigo-500"></i>
+                                <span>The Customer Profile</span>
+                            </div>
+
+                            <div class="space-y-3 text-xs">
+                                <!-- Wants -->
+                                <div class="bg-indigo-50/40 p-3.5 rounded-xl border border-indigo-100/50 space-y-2">
+                                    <h4 class="font-extrabold text-indigo-900 text-[11px] uppercase tracking-wider flex items-center space-x-1.5">
+                                        <i class="fa-regular fa-star text-indigo-600"></i>
+                                        <span>Customer Wants</span>
+                                    </h4>
+                                    <ul class="space-y-1.5 list-disc pl-4 text-slate-600 font-medium">
+                                        <li>Percaya diri maksimal saat menghadapi interview kerja</li>
+                                        <li>Terlihat kompeten, lugas, dan tenang di depan interviewer</li>
+                                        <li>Berhasil mendapatkan pekerjaan impian</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Needs -->
+                                <div class="bg-indigo-50/40 p-3.5 rounded-xl border border-indigo-100/50 space-y-2">
+                                    <h4 class="font-extrabold text-indigo-900 text-[11px] uppercase tracking-wider flex items-center space-x-1.5">
+                                        <i class="fa-solid fa-clipboard-list text-indigo-600"></i>
+                                        <span>Customer Needs</span>
+                                    </h4>
+                                    <p class="text-[9px] text-brand-600 font-bold mb-1 italic">Revisi Tambahan (Dari WhatsApp Image 2026-06-30 at 5.26.55 PM.jpeg):</p>
+                                    <blockquote class="bg-white border-l-4 border-brand-500 p-2 text-[10px] text-slate-600 font-bold mb-2 italic">
+                                        "Receive structured guidance to gradually improve confidence and communication skills."
+                                    </blockquote>
+                                    <ul class="space-y-1.5 list-disc pl-4 text-slate-600 font-medium">
+                                        <li>Latihan interview kerja yang praktis, interaktif, dan mudah diakses</li>
+                                        <li>Memahami cara menyusun jawaban interview secara strategis</li>
+                                        <li>Meningkatkan communication skill dan menghilangkan kegugupan verbal</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Fears -->
+                                <div class="bg-indigo-50/40 p-3.5 rounded-xl border border-indigo-100/50 space-y-2">
+                                    <h4 class="font-extrabold text-rose-900 text-[11px] uppercase tracking-wider flex items-center space-x-1.5">
+                                        <i class="fa-solid fa-triangle-exclamation text-rose-500"></i>
+                                        <span>Customer Fears (Pains)</span>
+                                    </h4>
+                                    <ul class="space-y-1.5 list-disc pl-4 text-rose-800 font-bold">
+                                        <li>Takut gagal dalam seleksi wawancara kerja</li>
+                                        <li>Takut mendadak blank/kehilangan kata-kata saat menjawab</li>
+                                        <li>Takut tidak mendapat pekerjaan (menganggur berkelanjutan)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Company Context & Substitutes Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        <div class="bg-slate-100/80 border border-slate-200 p-4 rounded-2xl">
+                            <span class="font-bold text-slate-900 text-[11px] uppercase block tracking-wider mb-2">Company Context</span>
+                            <p class="text-slate-600"><span class="font-bold text-slate-800">Product Name:</span> HirePrep (Interview Simulation Platform)</p>
+                            <p class="text-slate-600 mt-1"><span class="font-bold text-slate-800">Ideal Customers:</span> Fresh graduate yang sedang aktif mencari pekerjaan pertama.</p>
+                        </div>
+                        <div class="bg-slate-100/80 border border-slate-200 p-4 rounded-2xl">
+                            <span class="font-bold text-slate-900 text-[11px] uppercase block tracking-wider mb-2">Substitutes (Pesaing &amp; Alternatif Pasar)</span>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-white border border-slate-200 text-slate-700 px-2.5 py-1 rounded-lg font-bold">Glints</span>
+                                <span class="bg-white border border-slate-200 text-slate-700 px-2.5 py-1 rounded-lg font-bold">LinkedIn</span>
+                                <span class="bg-white border border-slate-200 text-slate-700 px-2.5 py-1 rounded-lg font-bold">Youtube guides</span>
+                            </div>
+                            <p class="text-[10px] text-slate-400 italic mt-2">HirePrep mendisrupsi substitusi ini dengan memberikan latihan dua-arah interaktif langsung, bukan sekadar tutorial pasif.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. BUSINESS MODEL CANVAS -->
+                <div class="space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-200 pb-3 gap-2">
+                        <div class="flex items-center space-x-2.5">
+                            <div class="w-7 h-7 bg-brand-500 text-white rounded-lg flex items-center justify-center font-bold text-xs shadow-sm">2</div>
+                            <h3 class="text-lg md:text-xl font-extrabold text-slate-900">Business Model Canvas (BMC)</h3>
+                        </div>
+                        <span class="text-[10px] text-slate-400 italic font-semibold">(Ref: BMC_GROUP 8_INAS_HAFSAH_HARUMI.jpg)</span>
+                    </div>
+
+                    <!-- Dynamic BMC GRID -->
+                    <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                        
+                        <!-- Key Partners -->
+                        <div class="bg-white border border-slate-200 p-4 rounded-2xl flex flex-col justify-between space-y-3 shadow-xs">
+                            <div>
+                                <span class="text-[10px] font-black text-brand-600 uppercase tracking-widest flex items-center space-x-1.5">
+                                    <i class="fa-solid fa-handshake"></i>
+                                    <span>Key Partners</span>
+                                </span>
+                                <ul class="text-[11px] text-slate-600 space-y-2 list-disc pl-3.5 mt-3 font-medium">
+                                    <li>Universities or academic institutions</li>
+                                    <li>Career centers (pusat karir kampus)</li>
+                                    <li>HR and recruiters</li>
+                                    <li>Job platforms (Glints, Jobstreet, dsb)</li>
+                                    <li>Cloud service providers</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Column 2: Key Activities & Key Resources -->
+                        <div class="md:col-span-1 flex flex-col gap-4">
+                            <!-- Key Activities -->
+                            <div class="bg-white border border-slate-200 p-4 rounded-2xl flex-1 flex flex-col justify-between space-y-3 shadow-xs">
+                                <div>
+                                    <span class="text-[10px] font-black text-brand-600 uppercase tracking-widest flex items-center space-x-1.5">
+                                        <i class="fa-solid fa-gears"></i>
+                                        <span>Key Activities</span>
+                                    </span>
+                                    <ul class="text-[11px] text-slate-600 space-y-1.5 list-disc pl-3.5 mt-3 font-medium">
+                                        <li>Platform development</li>
+                                        <li>Customer support services</li>
+                                        <li>User feedback analysis</li>
+                                        <li>Updating interview database</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <!-- Key Resources -->
+                            <div class="bg-white border border-slate-200 p-4 rounded-2xl flex-1 flex flex-col justify-between space-y-3 shadow-xs">
+                                <div>
+                                    <span class="text-[10px] font-black text-brand-600 uppercase tracking-widest flex items-center space-x-1.5">
+                                        <i class="fa-solid fa-server"></i>
+                                        <span>Key Resources</span>
+                                    </span>
+                                    <ul class="text-[11px] text-slate-600 space-y-1.5 list-disc pl-3.5 mt-3 font-medium">
+                                        <li>AI technology</li>
+                                        <li>Interview question database</li>
+                                        <li>Development &amp; IT team</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Column 3: Value Propositions -->
+                        <div class="bg-gradient-to-b from-brand-50/50 to-white border-2 border-brand-500/20 p-4 rounded-2xl flex flex-col justify-between space-y-3 shadow-xs">
+                            <div>
+                                <span class="text-[10px] font-black text-brand-700 uppercase tracking-widest flex items-center space-x-1.5">
+                                    <i class="fa-regular fa-lightbulb"></i>
+                                    <span>Value Propositions</span>
+                                </span>
+                                <div class="mt-3 space-y-2.5">
+                                    <p class="text-[10px] font-bold text-brand-900 bg-brand-100/60 p-2.5 rounded-xl leading-normal">
+                                        "Career readiness platform that develops confidence, communication skills, and interview performance using personalized AI coaching."
+                                    </p>
+                                    <ul class="text-[10px] text-slate-600 space-y-1.5 list-disc pl-3.5 font-medium">
+                                        <li>Realistic AI-based job interview simulation</li>
+                                        <li>Automated feedback on answers, communication, and performance</li>
+                                        <li>Interview practice aligned to specific job fields</li>
+                                        <li>Training to reduce anxiety and build confidence</li>
+                                        <li>Tips and strategies for answering effectively</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Column 4: Customer Relationships & Channels -->
+                        <div class="md:col-span-1 flex flex-col gap-4">
+                            <!-- Customer Relationships -->
+                            <div class="bg-white border border-slate-200 p-4 rounded-2xl flex-1 flex flex-col justify-between space-y-3 shadow-xs">
+                                <div>
+                                    <span class="text-[10px] font-black text-brand-600 uppercase tracking-widest flex items-center space-x-1.5">
+                                        <i class="fa-regular fa-comments"></i>
+                                        <span>Customer Rel.</span>
+                                    </span>
+                                    <ul class="text-[11px] text-slate-600 space-y-1.5 list-disc pl-3.5 mt-3 font-medium">
+                                        <li>Self-service platform (independent practice)</li>
+                                        <li>Personalized AI-generated feedback</li>
+                                        <li>Email/Practice reminders</li>
+                                        <li>Community forum for sharing experiences</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <!-- Channels -->
+                            <div class="bg-white border border-slate-200 p-4 rounded-2xl flex-1 flex flex-col justify-between space-y-3 shadow-xs">
+                                <div>
+                                    <span class="text-[10px] font-black text-brand-600 uppercase tracking-widest flex items-center space-x-1.5">
+                                        <i class="fa-solid fa-square-share-nodes"></i>
+                                        <span>Channels</span>
+                                    </span>
+                                    <ul class="text-[11px] text-slate-600 space-y-1.5 list-disc pl-3.5 mt-3 font-medium">
+                                        <li>Social media (Instagram, Tiktok)</li>
+                                        <li>Website platform</li>
+                                        <li>Partnerships with universities</li>
+                                        <li>Job platforms integration</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Column 5: Customer Segments -->
+                        <div class="bg-white border border-slate-200 p-4 rounded-2xl flex flex-col justify-between space-y-3 shadow-xs">
+                            <div>
+                                <span class="text-[10px] font-black text-brand-600 uppercase tracking-widest flex items-center space-x-1.5">
+                                    <i class="fa-solid fa-users-viewfinder"></i>
+                                    <span>Customer Segments</span>
+                                </span>
+                                <ul class="text-[11px] text-slate-700 space-y-2.5 list-disc pl-3.5 mt-3 font-semibold">
+                                    <li class="text-brand-700">Fresh graduates seeking employment</li>
+                                    <li class="text-emerald-700">Final-year university students</li>
+                                    <li class="text-indigo-700">Job seekers with limited interview experience</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Cost & Revenue Grid structure -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        <!-- Cost Structure -->
+                        <div class="bg-white border border-slate-200 p-4 rounded-2xl space-y-2 shadow-xs">
+                            <span class="text-[10px] font-black text-slate-900 uppercase tracking-widest flex items-center space-x-1.5">
+                                <i class="fa-solid fa-coins text-slate-500"></i>
+                                <span>Cost Structure</span>
+                            </span>
+                            <ul class="text-slate-600 space-y-1.5 list-disc pl-4 mt-2 font-medium">
+                                <li>Pengembangan dan pemeliharaan server integrasi AI &amp; Cloud</li>
+                                <li>Pemeliharaan dan pembaharuan basis data pertanyaan interview</li>
+                                <li>Biaya operasional pengembangan IT, Software Engineering &amp; Platform</li>
+                                <li>Biaya akuisisi marketing &amp; kemitraan dengan universitas/campus recruitment</li>
+                            </ul>
+                        </div>
+
+                        <!-- Revenue Stream -->
+                        <div class="bg-gradient-to-r from-brand-50/20 to-white border border-brand-200 p-4 rounded-2xl space-y-2 shadow-xs">
+                            <span class="text-[10px] font-black text-brand-900 uppercase tracking-widest flex items-center space-x-1.5">
+                                <i class="fa-solid fa-hand-holding-dollar text-brand-500"></i>
+                                <span>Revenue Streams</span>
+                            </span>
+                            <ul class="text-slate-700 space-y-1.5 list-disc pl-4 mt-2 font-semibold">
+                                <li>Subscription (Berlangganan bulanan/mingguan paket simulasi eksklusif)</li>
+                                <li>B2B Partnership dengan universitas atau institusi pendidikan karir</li>
+                                <li>Freemium Model (Akses latihan simulasi dasar gratis)</li>
+                                <li>Pay-per-session (Konsultasi berbayar langsung dengan psikolog/career expert)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Upgrade To Premium Interactive Dialog Modal -->
+    <div id="premium-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div onclick="closePremiumModal()" class="absolute inset-0 bg-slate-900/40 backdrop-blur-xs"></div>
+        <div class="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 max-w-md w-full relative z-10 space-y-6 shadow-xl animate-scale-up">
+            <div class="text-center space-y-3">
+                <div class="w-14 h-14 bg-amber-100 text-amber-500 rounded-2xl flex items-center justify-center text-3xl mx-auto shadow-inner-sm">
+                    <i class="fa-solid fa-crown"></i>
+                </div>
+                <h3 class="font-extrabold text-slate-900 text-xl">Upgrade HirePrep Premium</h3>
+                <p class="text-xs text-slate-500">Raih kepercayaan diri optimal untuk performa interview kerja terbaik.</p>
+            </div>
+
+            <!-- Premium advantages list -->
+            <ul class="text-xs text-slate-600 space-y-3.5 bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                <li class="flex items-start space-x-2.5">
+                    <i class="fa-solid fa-check text-emerald-500 mt-0.5 font-bold"></i>
+                    <span>Buka akses interaktif penuh Komunitas Interview Circle.</span>
+                </li>
+                <li class="flex items-start space-x-2.5">
+                    <i class="fa-solid fa-check text-emerald-500 mt-0.5 font-bold"></i>
+                    <span>Analisis mendalam dari AI Gemini untuk draf STAR Anda.</span>
+                </li>
+                <li class="flex items-start space-x-2.5">
+                    <i class="fa-solid fa-check text-emerald-500 mt-0.5 font-bold"></i>
+                    <span>1 Sesi Mock Interview langsung bersama HRD profesional.</span>
+                </li>
+            </ul>
+
+            <div class="space-y-2">
+                <button onclick="handleUpgradePremium()" class="w-full py-3 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl text-xs md:text-sm shadow-md transition">
+                    Mulai Langganan Premium Rp 49.000 / mgu
+                </button>
+                <button onclick="closePremiumModal()" class="w-full py-2.5 text-xs text-slate-400 hover:text-slate-600 font-bold text-center">
+                    Batal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Play Recording Dialog Modal -->
+    <div id="play-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div onclick="closePlayModal()" class="absolute inset-0 bg-slate-900/40 backdrop-blur-xs"></div>
+        <div class="bg-white border border-slate-200 rounded-3xl p-6 max-w-lg w-full relative z-10 space-y-4 shadow-xl">
+            <div class="flex items-center justify-between border-b border-slate-150 pb-3">
+                <h3 class="font-extrabold text-slate-900 text-sm">Review Terakhir Harumi</h3>
+                <button onclick="closePlayModal()" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <!-- Video Replay Mock -->
+            <div class="aspect-video bg-slate-900 rounded-2xl flex items-center justify-center relative overflow-hidden shadow-inner">
+                <div class="absolute inset-0 flex flex-col justify-center items-center text-slate-200 space-y-2">
+                    <i class="fa-regular fa-face-smile text-5xl text-emerald-400 animate-pulse"></i>
+                    <p class="text-xs font-bold text-slate-300">Memutar rekaman latihan: "Skenario HRD"</p>
+                    <span class="text-[10px] text-slate-500">Kamera Harumi aktif selama simulasi mandiri</span>
+                </div>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed italic">
+                "Umpan balik: Penataan emosi terlihat cukup baik pada menit ke 1.20, namun silakan kurangi frekuensi filler word 'um' untuk tampil lebih meyakinkan."
+            </p>
+        </div>
+    </div>
+
+    <!-- Floating Global Alert Message box -->
+    <div id="alert-box" class="hidden fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center space-x-3 transition-all duration-300 transform translate-y-10">
+        <div class="w-6 h-6 bg-brand-500 text-white rounded-lg flex items-center justify-center text-xs">
+            <i class="fa-solid fa-circle-info"></i>
+        </div>
+        <p id="alert-message" class="text-xs font-semibold">Notifikasi aplikasi di sini!</p>
+    </div>
+
+    <!-- Firebase SDK Imports and Configuration (MODERN MODULAR INTEGRATION) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signInAnonymously, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, addDoc, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global state configs injected by environment or fallback
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {
+            apiKey: "",
+            authDomain: "mock-auth-domain-hireprep",
+            projectId: "mock-project-id-hireprep",
+            storageBucket: "mock-bucket-hireprep",
+            messagingSenderId: "mock-sender-hireprep",
+            appId: "mock-appid-hireprep"
+        };
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'hireprep-main-v2';
+
+        // Initialize Firebase services
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Global system memory state
+        window.currentUserId = null;
+        window.userProfile = {
+            displayName: "Pencari Kerja",
+            isPremium: false,
+            streakCount: 7,
+            sessions: []
+        };
+
+        // Static questions dictionary (VPC-based fallback scenarios)
+        window.questionsDatabase = {
+            tech: {
+                question: "Ceritakan proyek IT tersulit yang pernah Anda rancang dan solusi pemecahan bug yang Anda lakukan?",
+                tip: "Tekankan metode STAR. Sebutkan aksi nyata (Action) dalam pemecahan masalah bug overload query database."
+            },
+            marketing: {
+                question: "Bagaimana merancang kampanye produk digital baru dengan budget yang sangat terbatas?",
+                tip: "Fokus pada pemanfaatan pertumbuhan organic video di TikTok / Reels dan micro-influencer."
+            },
+            hr: {
+                question: "Ceritakan latar belakang Anda dan mengapa Anda sangat cocok untuk menempati posisi ini?",
+                tip: "Sebutkan core value Anda yang sejalan dengan tujuan perusahaan untuk menunjukkan rasa percaya diri optimal."
+            },
+            pman: {
+                question: "Bagaimana cara Anda memprioritaskan fitur produk ketika stakeholder memiliki kepentingan yang berbeda?",
+                tip: "Sebutkan framework prioritas profesional seperti RICE (Reach, Impact, Confidence, Effort) untuk membuktikan kelayakan taktis Anda."
+            }
+        };
+
+        // Gemini 2.5 Flash Direct Text-to-Text API Call Configuration (Zero Key client injection)
+        const geminiApiKey = ""; // Inject automatically or fallbacks safely
+
+        async function fetchGeminiAiEvaluation(roleName, questionText, userAnswerText) {
+            const systemPrompt = `Kamu adalah Sarah, AI Career Coach premium dari HirePrep. Tugasmu adalah mengulas jawaban interview user berdasarkan role dan pertanyaan yang diajukan.
+Berikan feedback konstruktif, detail, bersahabat, menggunakan Bahasa Indonesia yang formal namun hangat.
+Kamu harus mengeluarkan output dalam format JSON murni dengan skema berikut tanpa tambahan markdown lain:
+{
+  "overallScore": 85,
+  "confidenceScore": 80,
+  "communicationScore": 78,
+  "positives": ["Sebutkan 2-3 poin kelebihan jawaban user"],
+  "negatives": ["Sebutkan 2-3 poin kekurangan/saran perbaikan"],
+  "starFeedback": "Gabungan saran berstruktur STAR (Situation, Task, Action, Result) spesifik untuk jawaban user ini"
+}`;
+
+            const userQuery = `Role Pekerjaan: ${roleName}\nPertanyaan Interview: "${questionText}"\nJawaban Latihan User: "${userAnswerText}"`;
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json"
+                }
+            };
+
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${geminiApiKey}`;
+
+            // Exponential backoff retry logic (up to 5 times)
+            let delay = 1000;
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(endpoint, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+                    if (response.ok) {
+                        const json = await response.json();
+                        const resultText = json.candidates?.[0]?.content?.parts?.[0]?.text;
+                        return JSON.parse(resultText);
+                    }
+                } catch (e) {
+                    console.error("Gemini API call attempt " + (i+1) + " failed: ", e);
+                }
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2;
+            }
+            throw new Error("Gagal terhubung dengan server kecerdasan buatan HirePrep setelah beberapa kali mencoba.");
+        }
+
+        // ================= AUTHENTICATION FLOW =================
+        window.switchAuthTab = function(tab) {
+            const loginBtn = document.getElementById('auth-tab-login');
+            const registerBtn = document.getElementById('auth-tab-register');
+            const extraFields = document.getElementById('register-only-fields');
+            const submitBtn = document.getElementById('auth-submit-btn');
+
+            if (tab === 'login') {
+                loginBtn.className = "flex-1 py-2 text-xs font-bold rounded-lg bg-white text-slate-800 shadow-xs transition";
+                registerBtn.className = "flex-1 py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-900 transition";
+                extraFields.classList.add('hidden');
+                submitBtn.innerHTML = `<span>Masuk Sekarang</span> <i class="fa-solid fa-arrow-right-to-bracket"></i>`;
+                submitBtn.dataset.mode = 'login';
+            } else {
+                loginBtn.className = "flex-1 py-2 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-900 transition";
+                registerBtn.className = "flex-1 py-2 text-xs font-bold rounded-lg bg-white text-slate-800 shadow-xs transition";
+                extraFields.classList.remove('hidden');
+                submitBtn.innerHTML = `<span>Daftar Akun Baru</span> <i class="fa-solid fa-user-plus"></i>`;
+                submitBtn.dataset.mode = 'register';
+            }
+        };
+
+        window.handleAuthSubmit = async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('auth-email').value;
+            const password = document.getElementById('auth-password').value;
+            const mode = document.getElementById('auth-submit-btn').dataset.mode || 'login';
+            const name = document.getElementById('auth-name').value || "Pencari Kerja";
+
+            try {
+                if (mode === 'register') {
+                    const cred = await createUserWithEmailAndPassword(auth, email, password);
+                    // Create base Firestore record
+                    await setDoc(doc(db, 'artifacts', appId, 'users', cred.user.uid, 'profile', 'data'), {
+                        displayName: name,
+                        isPremium: false,
+                        streakCount: 7,
+                        createdAt: serverTimestamp()
+                    });
+                    triggerNotification("Registrasi berhasil! Selamat bergabung.");
+                } else {
+                    await signInWithEmailAndPassword(auth, email, password);
+                    triggerNotification("Berhasil masuk ke HirePrep.");
+                }
+            } catch (err) {
+                console.error("Auth error: ", err);
+                triggerNotification("Kesalahan Autentikasi: " + err.message);
+            }
+        };
+
+        window.handleAnonymousSignIn = async function() {
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                triggerNotification("Masuk cepat sebagai User Anonim.");
+            } catch (err) {
+                console.error(err);
+                triggerNotification("Gagal masuk secara anonim.");
+            }
+        };
+
+        window.handleSignOut = async function() {
+            try {
+                await signOut(auth);
+                window.location.reload();
+            } catch (err) {
+                console.error(err);
+            }
+        };
+
+        // ================= FIRESTORE SYNCING & REALTIME LISTENERS =================
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                window.currentUserId = user.uid;
+                document.getElementById('auth-overlay').classList.add('hidden');
+
+                // Read/Initialize profile doc
+                const profileRef = doc(db, 'artifacts', appId, 'users', user.uid, 'profile', 'data');
+                const docSnap = await getDoc(profileRef);
+                
+                if (!docSnap.exists()) {
+                    // Seed anonymous or fast setup profile
+                    await setDoc(profileRef, {
+                        displayName: user.isAnonymous ? "User Anonim" : (user.email.split('@')[0]),
+                        isPremium: false,
+                        streakCount: 7,
+                        createdAt: serverTimestamp()
+                    });
+                }
+
+                // Listen to profile updates
+                onSnapshot(profileRef, (snap) => {
+                    if (snap.exists()) {
+                        const data = snap.data();
+                        window.userProfile.displayName = data.displayName || "User";
+                        window.userProfile.isPremium = data.isPremium || false;
+                        window.userProfile.streakCount = data.streakCount || 7;
+
+                        updateUiFromProfile();
+                    }
+                }, (error) => {
+                    console.error("Profile listen error: ", error);
+                });
+
+                // Listen to User's Sessions history (Private Path)
+                const sessionsCol = collection(db, 'artifacts', appId, 'users', user.uid, 'sessions');
+                onSnapshot(sessionsCol, (snap) => {
+                    const list = [];
+                    snap.forEach(doc => {
+                        list.push({ id: doc.id, ...doc.data() });
+                    });
+                    window.userProfile.sessions = list;
+                    updateUiSessionsTable(list);
+                    updateDashboardStatsAndCharts(list);
+                }, (error) => {
+                    console.error("Sessions fetch error: ", error);
+                });
+
+                // Listen to shared Public Community Posts (Rule 1: artifacts/{appId}/public/data/collection)
+                const postsCol = collection(db, 'artifacts', appId, 'public', 'data', 'community_posts');
+                onSnapshot(postsCol, (snap) => {
+                    const posts = [];
+                    snap.forEach(doc => {
+                        posts.push({ id: doc.id, ...doc.data() });
+                    });
+                    // Sort by timestamp descending
+                    posts.sort((a, b) => (b.timestamp?.seconds || 0) - (a.timestamp?.seconds || 0));
+                    renderCommunityFeed(posts);
+                }, (error) => {
+                    console.error("Community feed load error: ", error);
+                });
+
+            } else {
+                window.currentUserId = null;
+                document.getElementById('auth-overlay').classList.remove('hidden');
+            }
+        });
+
+        // ================= DYNAMIC UI RENDRERS =================
+        function updateUiFromProfile() {
+            const name = window.userProfile.displayName;
+            const isPrem = window.userProfile.isPremium;
+
+            document.getElementById('dashboard-user-name').innerText = name;
+            document.getElementById('user-display-name').innerText = name;
+            document.getElementById('settings-name-input').value = name;
+            document.getElementById('streak-counter').innerText = window.userProfile.streakCount;
+
+            // Premium badge display
+            const badge = document.getElementById('premium-badge');
+            const promoCard = document.getElementById('upgrade-promo-card');
+            const lockIndicator = document.getElementById('komunitas-lock-indicator');
+            const lockedView = document.getElementById('komunitas-locked-view');
+            const unlockedView = document.getElementById('komunitas-unlocked-view');
+
+            if (isPrem) {
+                badge.classList.remove('hidden');
+                if (promoCard) promoCard.classList.add('hidden');
+                
+                // Community unlocked states
+                lockIndicator.className = "bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider";
+                lockIndicator.innerHTML = `Aktif <i class="fa-solid fa-circle-check"></i>`;
+                
+                lockedView.classList.add('hidden');
+                unlockedView.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+                if (promoCard) promoCard.classList.remove('hidden');
+
+                lockIndicator.className = "bg-amber-100 text-amber-800 text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider";
+                lockIndicator.innerHTML = `Premium <i class="fa-solid fa-lock text-[8px]"></i>`;
+                
+                lockedView.classList.remove('hidden');
+                unlockedView.classList.add('hidden');
+            }
+        }
+
+        function updateUiSessionsTable(sessions) {
+            const body = document.getElementById('evaluasi-table-body');
+            if (sessions.length === 0) {
+                body.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">Belum ada riwayat simulasi yang terekam. Silakan lakukan latihan simulasi pertama Anda!</td></tr>`;
+                return;
+            }
+
+            // Sort by createdAt descending
+            const sorted = [...sessions].sort((a, b) => {
+                const ta = a.createdAt?.seconds || 0;
+                const tb = b.createdAt?.seconds || 0;
+                return tb - ta;
+            });
+
+            body.innerHTML = "";
+            sorted.forEach(session => {
+                const date = session.createdAt ? new Date(session.createdAt.seconds * 1000).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : "Baru saja";
+                body.innerHTML += `
+                    <tr class="hover:bg-slate-50/50 transition border-b border-slate-100">
+                        <td class="py-3 px-4 font-bold text-slate-900">${date}</td>
+                        <td class="py-3 px-4 capitalize font-semibold text-slate-600">${session.role || "Umum"}</td>
+                        <td class="py-3 px-4">
+                            <span class="bg-blue-50 text-brand-600 px-2.5 py-1 rounded-lg font-black text-xs">${session.overallScore || 0}/100</span>
+                        </td>
+                        <td class="py-3 px-4">
+                            <span class="text-emerald-600 font-extrabold text-xs">${session.confidenceScore || 0}%</span>
+                        </td>
+                        <td class="py-3 px-4">
+                            <button onclick="viewHistoricalSessionDetail('${session.id}')" class="px-3 py-1.5 bg-slate-100 hover:bg-brand-50 hover:text-brand-600 text-slate-700 font-bold rounded-lg transition">Detail</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        // Detail viewer pop-up from history list
+        window.viewHistoricalSessionDetail = function(sessionId) {
+            const s = window.userProfile.sessions.find(x => x.id === sessionId);
+            if (!s) return;
+
+            // Switch to evaluation tab UI
+            switchTab('simulasi');
+            
+            // Populate Simulation UI directly with historical feedback
+            document.getElementById('sim-question-text').innerText = `"${s.question}"`;
+            document.getElementById('sim-answer').value = s.answerText;
+            
+            // Set dynamic AI report
+            document.getElementById('ai-confidence').innerText = `${s.confidenceScore}%`;
+            document.getElementById('ai-communication').innerText = `${s.communicationScore}%`;
+
+            const positivesList = document.getElementById('feedback-positives-list');
+            positivesList.innerHTML = "";
+            (s.positives || []).forEach(item => positivesList.innerHTML += `<li>${item}</li>`);
+
+            const negativesList = document.getElementById('feedback-negatives-list');
+            negativesList.innerHTML = "";
+            (s.negatives || []).forEach(item => negativesList.innerHTML += `<li>${item}</li>`);
+
+            document.getElementById('feedback-star').innerHTML = s.starFeedback;
+
+            document.getElementById('analysis-feedback-panel').classList.remove('hidden');
+            document.getElementById('analysis-feedback-panel').scrollIntoView({ behavior: 'smooth' });
+            triggerNotification("Memuat detail riwayat sesi " + s.role);
+        };
+
+        // Render line sparkline matching data sessions count dynamically
+        function updateDashboardStatsAndCharts(sessions) {
+            if (sessions.length === 0) {
+                document.getElementById('avg-confidence-display').innerText = "78%";
+                return;
+            }
+
+            const totalConf = sessions.reduce((acc, curr) => acc + (curr.confidenceScore || 0), 0);
+            const avg = Math.round(totalConf / sessions.length);
+            document.getElementById('avg-confidence-display').innerText = `${avg}%`;
+
+            // Draw clean path on SVG Sparkline matching values
+            const sortedScores = sessions
+                .sort((a,b) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0))
+                .map(s => s.overallScore || 50);
+
+            if (sortedScores.length > 1) {
+                let pathD = "M0," + (30 - (sortedScores[0] / 100 * 30));
+                const segmentWidth = 100 / (sortedScores.length - 1);
+                for (let i = 1; i < sortedScores.length; i++) {
+                    const x = i * segmentWidth;
+                    const y = 30 - (sortedScores[i] / 100 * 30);
+                    pathD += ` L${x},${y}`;
+                }
+                document.getElementById('sparkline-path').setAttribute('d', pathD);
+                document.getElementById('sparkline-fill').setAttribute('d', pathD + ` L100,30 L0,30 Z`);
+            }
+        }
+
+        // ================= SIMULATOR SUBMISSION (REAL INTEGRATION!) =================
+        window.runAiAnalysis = async function() {
+            if (!window.currentUserId) {
+                triggerNotification("Silakan masuk akun terlebih dahulu.");
+                return;
+            }
+
+            const track = document.getElementById('sim-track').value;
+            const answer = document.getElementById('sim-answer').value.trim();
+            const questionText = document.getElementById('sim-question-text').innerText.replace(/"/g, "");
+
+            if (answer.length < 15) {
+                triggerNotification("Tulis respons jawaban minimal 15 karakter agar AI bisa mendeteksi.");
+                return;
+            }
+
+            // UI feedback loading state
+            const submitBtn = document.getElementById('btn-submit-simulation');
+            const originalHtml = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> <span>Menganalisis Jawaban Anda...</span>`;
+            document.getElementById('sim-dialogue').innerText = `"Sedang mengulas respons Anda bersama mesin AI..."`;
+
+            try {
+                // Fetch riel data from Gemini Flash!
+                const report = await fetchGeminiAiEvaluation(track, questionText, answer);
+
+                // Add document session to Firestore User Private Area
+                const sessionsCol = collection(db, 'artifacts', appId, 'users', window.currentUserId, 'sessions');
+                await addDoc(sessionsCol, {
+                    role: track,
+                    question: questionText,
+                    answerText: answer,
+                    overallScore: report.overallScore || 75,
+                    confidenceScore: report.confidenceScore || 75,
+                    communicationScore: report.communicationScore || 75,
+                    positives: report.positives || [],
+                    negatives: report.negatives || [],
+                    starFeedback: report.starFeedback || "",
+                    createdAt: serverTimestamp()
+                });
+
+                // Display dynamic report on screen
+                document.getElementById('ai-confidence').innerText = `${report.confidenceScore}%`;
+                document.getElementById('ai-communication').innerText = `${report.communicationScore}%`;
+
+                const positivesList = document.getElementById('feedback-positives-list');
+                positivesList.innerHTML = "";
+                (report.positives || []).forEach(item => {
+                    positivesList.innerHTML += `<li>${item}</li>`;
+                });
+
+                const negativesList = document.getElementById('feedback-negatives-list');
+                negativesList.innerHTML = "";
+                (report.negatives || []).forEach(item => {
+                    negativesList.innerHTML += `<li>${item}</li>`;
+                });
+
+                document.getElementById('feedback-star').innerHTML = report.starFeedback;
+
+                // Show results
+                document.getElementById('analysis-feedback-panel').classList.remove('hidden');
+                document.getElementById('analysis-feedback-panel').scrollIntoView({ behavior: 'smooth' });
+                document.getElementById('sim-dialogue').innerText = `"Selamat! Analisis berhasil diselesaikan. Baca evaluasi detail kami di bawah."`;
+                triggerNotification("Analisis AI HirePrep Berhasil!");
+
+            } catch (err) {
+                console.error(err);
+                triggerNotification("Error: " + err.message);
+                document.getElementById('sim-dialogue').innerText = `"Maaf, Sarah menemui kendala teknis saat mengulas jawaban Anda. Silakan coba kembali."`;
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalHtml;
+            }
+        };
+
+        // ================= PREMIUM MEMBERSHIP ACTIVATION =================
+        window.handleUpgradePremium = async function() {
+            if (!window.currentUserId) return;
+            try {
+                const profileRef = doc(db, 'artifacts', appId, 'users', window.currentUserId, 'profile', 'data');
+                await updateDoc(profileRef, {
+                    isPremium: true
+                });
+                closePremiumModal();
+                triggerNotification("Pembayaran Berhasil! Akun Premium Aktif.");
+            } catch (err) {
+                console.error(err);
+                triggerNotification("Gagal melakukan upgrade.");
+            }
+        };
+
+        // ================= COMMUNITY LIVE CHAT DISCUSSIONS (MULTIPLAYER!) =================
+        window.submitCommunityPost = async function() {
+            if (!window.currentUserId) return;
+            const text = document.getElementById('komunitas-new-post').value.trim();
+            if (!text) return;
+
+            if (!window.userProfile.isPremium) {
+                triggerNotification("Akses premium dibutuhkan.");
+                return;
+            }
+
+            try {
+                const postsCol = collection(db, 'artifacts', appId, 'public', 'data', 'community_posts');
+                await addDoc(postsCol, {
+                    userId: window.currentUserId,
+                    userName: window.userProfile.displayName,
+                    message: text,
+                    timestamp: serverTimestamp()
+                });
+
+                document.getElementById('komunitas-new-post').value = "";
+                triggerNotification("Draf jawaban dikirim ke forum diskusi!");
+            } catch (err) {
+                console.error(err);
+                triggerNotification("Kesalahan kirim post: " + err.message);
+            }
+        };
+
+        function renderCommunityFeed(posts) {
+            const feed = document.getElementById('komunitas-posts-feed');
+            if (posts.length === 0) {
+                feed.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">Belum ada diskusi draf interview. Jadilah yang pertama memposting draf STAR Anda!</p>`;
+                return;
+            }
+
+            feed.innerHTML = "";
+            posts.forEach(post => {
+                const date = post.timestamp ? new Date(post.timestamp.seconds * 1000).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : "Baru saja";
+                feed.innerHTML += `
+                    <div class="p-3.5 bg-slate-50 rounded-2xl border border-slate-150 text-left space-y-1.5 hover:border-brand-100 transition">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-6 h-6 rounded-full bg-brand-100 text-brand-600 font-bold flex items-center justify-center text-[9px] uppercase">${post.userName ? post.userName.substring(0, 2) : "U"}</div>
+                                <span class="font-extrabold text-slate-800 text-xs">${post.userName || "Pencari Kerja"}</span>
+                            </div>
+                            <span class="text-[9px] text-slate-400">${date}</span>
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed font-medium bg-white p-2.5 rounded-xl border border-slate-100/50">${post.message}</p>
+                    </div>
+                `;
+            });
+        }
+
+        // Settings Page Name Update
+        window.updateAccountSettings = async function() {
+            if (!window.currentUserId) return;
+            const newName = document.getElementById('settings-name-input').value.trim();
+            if (!newName) return;
+
+            try {
+                const profileRef = doc(db, 'artifacts', appId, 'users', window.currentUserId, 'profile', 'data');
+                await updateDoc(profileRef, {
+                    displayName: newName
+                });
+                triggerNotification("Profil Anda berhasil diperbaharui.");
+            } catch (err) {
+                console.error(err);
+                triggerNotification("Gagal memperbarui pengaturan.");
+            }
+        }
+    </script>
+
+    <!-- UI Core Nav Script (Fallback and utilities) -->
+    <script>
+        // Global variables for fallback streak
+        let streak = 7;
+        let claimedToday = false;
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar-panel');
+            const overlay = document.getElementById('sidebar-overlay');
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function toggleMobileStrategic() {
+            switchViewMode('strategy');
+            toggleSidebar();
+            triggerNotification("Masuk ke Strategic Canvas Explorer");
+        }
+
+        function switchViewMode(mode) {
+            const productNav = document.getElementById('nav-btn-product');
+            const strategyNav = document.getElementById('nav-btn-strategy');
+            const productContainer = document.getElementById('view-product-container');
+            const strategyContainer = document.getElementById('view-strategy-container');
+
+            if (mode === 'product') {
+                productContainer.classList.remove('hidden');
+                strategyContainer.classList.add('hidden');
+                productNav.className = "px-5 py-1.5 rounded-lg text-xs font-bold transition-all duration-300 bg-white text-brand-600 shadow-sm";
+                strategyNav.className = "px-5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all duration-300";
+            } else {
+                productContainer.classList.add('hidden');
+                strategyContainer.classList.remove('hidden');
+                productNav.className = "px-5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all duration-300";
+                strategyNav.className = "px-5 py-1.5 rounded-lg text-xs font-bold transition-all duration-300 bg-white text-brand-600 shadow-sm";
+            }
+        }
+
+        function switchTab(tabId) {
+            const contents = document.querySelectorAll('.inner-tab-content');
+            contents.forEach(content => content.classList.add('hidden'));
+            
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            const sidebarButtons = document.querySelectorAll('.sidebar-btn');
+            sidebarButtons.forEach(btn => {
+                btn.className = "sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-all duration-200";
+            });
+
+            const activeBtn = document.getElementById(`side-${tabId}`);
+            if (activeBtn) {
+                activeBtn.className = "sidebar-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-bold transition-all duration-200 bg-brand-500 text-white shadow-sm";
+            }
+
+            switchViewMode('product');
+
+            const sidebar = document.getElementById('sidebar-panel');
+            const overlay = document.getElementById('sidebar-overlay');
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        }
+
+        function claimDailyStreak() {
+            if (claimedToday) {
+                triggerNotification("Anda sudah absen hari ini!");
+                return;
+            }
+            streak++;
+            document.getElementById('streak-counter').innerText = streak;
+            claimedToday = true;
+            triggerNotification("Absensi harian berhasil terekam!");
+        }
+
+        function loadSimulationQuestion() {
+            const track = document.getElementById('sim-track').value;
+            const item = window.questionsDatabase[track];
+            
+            document.getElementById('sim-question-text').innerText = `"${item.question}"`;
+            document.getElementById('sim-tip-text').innerText = `Tips: ${item.tip}`;
+            
+            document.getElementById('analysis-feedback-panel').classList.add('hidden');
+            document.getElementById('sim-answer').value = "";
+            document.getElementById('sim-dialogue').innerText = `"Bagus sekali! Skenario ini sangat ideal bagi portofolio Anda. Silakan isi draf respons Anda."`;
+        }
+
+        function insertSimulatedDraft() {
+            const track = document.getElementById('sim-track').value;
+            // Generate customized example answers matching the dropdown role
+            const fallbackDrafts = {
+                tech: "Saya pernah membangun web e-commerce sederhana kelompok. Terjadi masalah bug overload query database yang sangat mengganggu performa. Saya berinisiatif menggunakan indexing database dan teknik caching redis. Hasilnya, performa load aplikasi berkurang drastis dari 4 detik menjadi 0.5 detik.",
+                marketing: "Saat memimpin promosi brand kelompok, kami terkendala dana. Saya merancang kompetisi video interaktif organik di TikTok. Berkat storytelling terarah bagi gen-Z, jangkauan organik mencapai 150 ribu penonton dengan tingkat konversi penjualan hingga 5%.",
+                hr: "Saya lulusan Psikologi yang memiliki ketertarikan tinggi pada relasi manusia. Selama kuliah, saya memimpin divisi internal organisasi kampus, di mana saya melatih rasa empati, komunikasi terarah, serta menyusun materi latihan anggota. Ini sangat sejalan dengan visi HRD di perusahaan Anda.",
+                pman: "Dalam mengelola draf tugas akhir produk kelompok, kami menggunakan metode prioritas RICE secara transparan. Melalui diskusi logis bersama rekan pengembang dan perwakilan bisnis, keputusan final dapat dicapai dengan target peluncuran yang sangat realistis."
+            };
+            document.getElementById('sim-answer').value = fallbackDrafts[track];
+            document.getElementById('sim-dialogue').innerText = `"Draf yang luar biasa! Silakan klik 'Analisis Jawaban' untuk membaca coaching report detail dari AI."`;
+        }
+
+        function resetSimulation() {
+            document.getElementById('sim-answer').value = "";
+            document.getElementById('analysis-feedback-panel').classList.add('hidden');
+            document.getElementById('sim-dialogue').innerText = `"Mari kita draf ulang jawaban Anda secara tenang. Jangan cemas atau takut gagal."`;
+        }
+
+        function startQuickSimulation(trackValue) {
+            switchTab('simulasi');
+            document.getElementById('sim-track').value = trackValue;
+            loadSimulationQuestion();
+        }
+
+        function triggerNotification(message = "Notifikasi aplikasi di sini!") {
+            const alertBox = document.getElementById('alert-box');
+            document.getElementById('alert-message').innerText = message;
+            
+            alertBox.classList.remove('hidden');
+            setTimeout(() => {
+                alertBox.classList.remove('translate-y-10');
+                alertBox.classList.add('translate-y-0');
+            }, 50);
+
+            setTimeout(() => {
+                alertBox.classList.add('translate-y-10');
+                setTimeout(() => {
+                    alertBox.classList.add('hidden');
+                }, 300);
+            }, 3000);
+        }
+
+        function openPremiumModal() {
+            document.getElementById('premium-modal').classList.remove('hidden');
+        }
+        function closePremiumModal() {
+            document.getElementById('premium-modal').classList.add('hidden');
+        }
+
+        function playLastRecording() {
+            document.getElementById('play-modal').classList.remove('hidden');
+        }
+        function closePlayModal() {
+            document.getElementById('play-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
